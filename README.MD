@@ -11,3 +11,5 @@ Week 4: Shared CSS styling and accessibility requirements.
 Week 5: Grid and Flexbox layouts, reusable cards, and keyboard-focus styling.
 
 Week 6: JavaScript surgery details, opening-hours calculations, and debugging exercises.
+
+Week 7: JavaScript conditionals,loops and functions.
