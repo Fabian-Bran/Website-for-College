@@ -11,6 +11,8 @@
 // Surgery details
 // ---------------------------------------------------------
  
+/* global CLINICIANS, APPOINTMENT_TYPES */
+
 const SURGERY_NAME  = 'Northfield Surgery';
 const SURGERY_PHONE = '01752 000000';
 const OPENING_HOUR  = 8;      // 24-hour clock
@@ -24,6 +26,34 @@ const ISWITHINHOURS = isWithinOpeningHours(NOW) // a boolean, true if currentHou
 const ISOPEN = ISWITHINHOURS && ISWEEKDAY // true only if it is within hours and not the weekend.
 
 const bookedSlots = ['09:30', '11:00', '14:00'];
+
+function saveDraft(data) {
+  try {
+    localStorage.setItem('medbook:bookingDraft', JSON.stringify(data));
+    return true;
+  } catch (error) {
+    console.warn('Could not save draft:', error.message);
+    return false;
+  }
+}
+ 
+function loadDraft() {
+  try {
+    const raw = localStorage.getItem('medbook:bookingDraft');
+    return raw ? JSON.parse(raw) : null;
+  } catch (error) {
+    console.warn('Could not read draft:', error.message);
+    return null;
+  }
+}
+
+function clearDraft() {
+  try {
+    localStorage.removeItem('medbook:bookingDraft');
+  } catch (error) {
+    console.warn('Could not clear draft:', error.message);
+  }
+}
 
 function isSlotBooked(slot, booked) {
    if (booked.includes(slot)) {
@@ -79,15 +109,64 @@ function generateSlots(startHour, endHour, minutesEach) {
   const step = minutesEach / 60;
  
   for (let hour = startHour; hour < endHour; hour += step) {
-    slots.push(formatHour(hour));
+    slots.push({ "time": formatHour(hour) , "booked": isSlotBooked(formatHour(hour), bookedSlots) });
   }
  
   return slots;
 }
 
+function countavailableSlots(slots) {
+   return slots.filter(slot => !slot.booked).length
+}
+
+function nextAvailableSlot(slots) {
+   return slots.find(slot => !slot.booked);
+}
+
+function getcliniciansbyrole(role) {
+  return CLINICIANS.filter(clinician => clinician.role === role);
+}
+
+function findClinicianById(id) {
+  return CLINICIANS.find(clinician => clinician.id === id);
+}
+
+function getClinicianNames() {
+  return CLINICIANS.map(clinician => clinician.name);
+}
+
+function getAllSpecialisms() {
+  return [...new Set(CLINICIANS.map(clinician => clinician.specialism).flat())];
+}
+
+function getTypeByCode(code) {
+  return APPOINTMENT_TYPES.find(type => type.code === code);
+}
+
+function getDurationFor(code) {
+  const type = getTypeByCode(code);
+  return type ? type.duration : 0;
+}
+
+function countByRole() {
+  const count = {};
+  CLINICIANS.forEach(clinician => {
+    count[clinician.role] = (count[clinician.role] || 0) + 1;
+  });
+  return count;
+}
+
+
+
 let allSlots = generateSlots(9, 12, 30)
-let slotCount = countFreeSlots(allSlots, bookedSlots)
-console.log(`${slotCount} ${slotCount===1 ? 'slot remaining':'slots remaining'}`)
+let slotCount = countavailableSlots(allSlots)
+const slot = nextAvailableSlot(allSlots);
+console.log(`${slotCount} ${slotCount===1 ? 'slot remaining':'slots remaining'}`);
+console.log(`${slot ? 'next available slot: ' + slot.time: 'No slots available'}`);
+
+let data = {type: 'gp', duration: getDurationFor('gp'), clinician: findClinicianById(1)};
+saveDraft(data);
+console.log(loadDraft());
 
 
 /* 
