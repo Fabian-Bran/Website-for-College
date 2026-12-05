@@ -27,8 +27,8 @@ const CLINICIANS = [
   { id: 6, name: 'Seb Euss',         role: 'Phlebotomist',
     specialisms: ['Blood tests'],
     acceptingNew: true }
-];
- 
+];  
+
 const APPOINTMENT_TYPES = [
   { code: 'gp',     label: 'GP appointment',        minutes: 10 },
   { code: 'nurse',  label: 'Nurse clinic',          minutes: 20 },

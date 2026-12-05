@@ -57,67 +57,16 @@
 
       <h1>Our team</h1>
 
-      <div class="grid">
-        <article class="card">
-          <div class="container container__clinic">
-            <div class="avatar">BJ</div>
-            <div>
-              <h2>Bob Jones</h2>
-              <p>Specializes in smth</p>
-              <ul>
-                <li>Thing 1</li>
-                <li>Thing 2</li>
-                <li>Thing 3</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <article class="card container container__clinic">
-          <div class="container container__clinic">
-            <div class="avatar">JS</div>
-            <div>
-              <h2>Jerry Smith</h2>
-              <p>Specializes in smth</p>
-              <ul>
-                <li>Thing 1</li>
-                <li>Thing 2</li>
-                <li>Thing 3</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <article class="card container container__clinic">
-          <div class="container container__clinic">
-            <div class="avatar">JM</div>
-            <div>
-              <h2>Juno Mars</h2>
-              <p>Specializes in smth</p>
-              <ul>
-                <li>Thing 1</li>
-                <li>Thing 2</li>
-                <li>Thing 3</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <article class="card container container__clinic">
-          <div class="container container__clinic">
-            <div class="avatar">BR</div>
-            <div>
-              <h2>Baily Rider</h2>
-              <p>Specializes in smth</p>
-              <ul>
-                <li>Thing 1</li>
-                <li>Thing 2</li>
-                <li>Thing 3</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-      </div>
+      <label for="search">Search clinicians</label>
+      <input
+        type="search"
+        id="search"
+        name="search"
+        placeholder="Search by name or specialty..."
+        autocomplete="off"
+      />
+      <div class="filter-dropdown" id="filter-container"></div>
+      <div class="grid" id="clinician-list"></div>
     </main>
 
     <footer>

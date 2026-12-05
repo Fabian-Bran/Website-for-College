@@ -174,6 +174,11 @@ input, button, textarea, select {
   gap: var(--space-3);
   grid-template-columns: repeat(auto-fit, minmax(var(--col, 260px), 1fr));
 }
+.button_row {
+  display: flex;
+  gap: var(--space-3);
+}
+
   nav {
   position: static;
 }
@@ -235,6 +240,11 @@ footer {
 /* The radio is visually hidden but still focusable and
    still announced. Do NOT use display:none - that would
    remove it from the tab order entirely.               */
+
+.slot--booked .slot__label{
+  background-color: var(--ink-faint);
+
+}
 .slot input {
   position: absolute;
   opacity: 0;
